@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Testando API</h1>
+
+    <ul id="lista"></ul>
+    <script>
+      fetch("http://127.0.0.1:8000/tasks/")
+        .then((res) => res.json())
+        .then((tasks) => {
+          const lista = document.getElementById("lista");
+
+          tasks.forEach((task) => {
+            const li = document.createElement("li");
+            li.textContent = task.titulo;
+            lista.appendChild(li);
+          });
+        });
+    </script>
+  </body>
+</html>
